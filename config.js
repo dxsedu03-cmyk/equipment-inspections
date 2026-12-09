@@ -1,2 +1,2 @@
-// 운영 배포 시 Google Apps Script의 /exec URL을 지정합니다.
-window.INSPECTION_API = "";
+// Google Apps Script web app
+window.INSPECTION_API = "https://script.google.com/macros/s/AKfycbx8L5bqtwnXffjm-z4LPAO-w30dSMZ9fZehkUQDqFmKSaYqXUVYP-yRY9_nxUd3ug7u/exec";

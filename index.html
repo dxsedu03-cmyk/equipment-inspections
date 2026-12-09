@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c33">
+  <meta name="referrer" content="no-referrer">
+  <title>설비 점검 기록</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./config.js"></script>
+  <script defer src="./qrcode.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">✓</span> 설비 점검 기록</a>
+      <div class="top-right"><span id="connection">연결 확인 중</span><button id="logout" class="ghost" hidden>잠그기</button></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="setup-message" class="notice" hidden>운영 데이터 연결을 준비 중입니다.</p>
+    <form id="login" class="panel login" hidden>
+      <h1>설비 점검 기록</h1>
+      <p>관리자에게 받은 접속 코드를 입력하세요.</p>
+      <label for="access">접속 코드</label>
+      <input id="access" type="password" required maxlength="128" autocomplete="current-password">
+      <button class="primary">열기</button>
+      <p id="login-message" class="feedback" role="status"></p>
+    </form>
+    <div id="dashboard" hidden>
+      <section class="overview" aria-labelledby="title">
+        <div><p id="today" class="eyebrow"></p><h1 id="title">설비 점검 현황</h1><p>설비를 선택하고 점검 결과를 기록하세요.</p></div>
+        <div class="summary">
+          <div><strong id="total">0</strong><span>전체 설비</span></div>
+          <div><strong id="done">0</strong><span>오늘 점검</span></div>
+          <div><strong id="issues">0</strong><span>오늘 이상 설비</span></div>
+        </div>
+      </section>
+      <div class="layout">
+        <section class="panel equipment" aria-labelledby="equipment-title">
+          <div class="panel-heading"><h2 id="equipment-title">설비 목록</h2><span id="list-count" class="count"></span></div>
+          <label class="sr-only" for="search">설비 검색</label>
+          <input id="search" type="search" placeholder="설비명 또는 코드 검색">
+          <div id="filters" class="filters" aria-label="라인별 필터"></div>
+          <div id="equipment-list" class="equipment-list"></div>
+        </section>
+        <section class="panel inspection" id="inspection" aria-labelledby="inspection-title">
+          <div class="panel-heading detail-heading">
+            <div><p class="eyebrow" id="detail-code"></p><h2 id="inspection-title" tabindex="-1">점검표</h2></div>
+            <button type="button" id="qr-open" class="outline" disabled>▦ QR</button>
+          </div>
+          <p id="equipment-meta" class="meta"></p>
+          <p id="selection-alert" class="notice" hidden></p>
+          <form id="record" hidden>
+            <div class="fields">
+              <label>점검자<input id="inspector" required maxlength="60" placeholder="이름을 입력하세요" autocomplete="name"></label>
+              <label>점검일<input type="date" id="date" required></label>
+            </div>
+            <div class="check-heading"><h3>점검 항목</h3><span class="meta" id="progress"></span></div>
+            <p id="criteria-note" class="criterion" hidden></p>
+            <div id="checks"></div>
+            <label class="notes">메모 <span id="note-hint" class="meta"></span><textarea id="note" rows="3" maxlength="1000" placeholder="측정값, 이상 내용 또는 조치 사항"></textarea></label>
+            <div class="save-row"><p id="save-message" class="feedback" role="status"></p><button id="save" class="primary">점검 저장</button></div>
+          </form>
+        </section>
+      </div>
+      <section class="panel history" aria-labelledby="history-title">
+        <div class="panel-heading"><h2 id="history-title">최근 점검 기록</h2><span class="meta">최근 30건</span></div>
+        <div id="history-list"></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="qr-dialog">
+    <form method="dialog" class="dialog-head"><h2>설비 QR 코드</h2><button class="outline" aria-label="닫기">닫기</button></form>
+    <p id="qr-label"></p><img id="qr-image" alt="설비 점검 페이지 QR 코드" width="224" height="224">
+    <a id="qr-download" class="primary" download>QR 이미지 저장</a>
+  </dialog>
+</body>
+</html>
+
